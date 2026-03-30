@@ -12,19 +12,19 @@ import java.io.IOException;
 @WebServlet("/Logout")
 public class Logout extends HttpServlet {
 	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-		 response.setHeader("Cache-Control", "no-cache,no-store,must-revalidate");
-		 
-		 response.setHeader("Pragma", "no-cache");
-		 
-		 response.setHeader("Expires", "0");
-		 
-		
-		HttpSession session=request.getSession();
-		session.removeAttribute("username");
-		session.invalidate();
-		response.sendRedirect("login.jsp");
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
+	    HttpSession session = request.getSession(false);
+	    if(session != null){
+	        session.invalidate();
+	    }
+
+	    response.setHeader("Cache-Control","no-cache,no-store,must-revalidate");
+	    response.setHeader("Pragma","no-cache");
+	    response.setDateHeader("Expires", 0);
+
+	    response.sendRedirect("login.jsp");
+	
 	}
 
 	
